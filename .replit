@@ -1,0 +1,49 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 8082
+externalPort = 3001
+
+[[ports]]
+localPort = 24699
+externalPort = 3000
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+ADMIN_USERNAME = "Nawaz.M"
+ADMIN_PASSWORD = "Nawazmu@123456789"
+VITE_CONTACT_EMAIL = "nm.tech.offical.11@gmail.com"
+VITE_OFFICE_LOCATION = "Karachi, Pakistan"
+VITE_INSTAGRAM_URL = "https://www.instagram.com/nm.tech.agency"
+VITE_INSTAGRAM_HANDLE = "@nm.tech.agency"
